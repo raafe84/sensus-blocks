@@ -7,8 +7,12 @@ Rectangle {
     property var vehicleSafetyService: null
     property bool hostForeground: false
     // Unknown, disconnected, stale or not positively confirmed -> no game surface.
-	property bool allowed: true
-    property var scores: ({})
+    readonly property bool allowed: hostForeground && vehicleSafetyService !== null && vehicleSafetyService !== undefined &&
+        vehicleSafetyService.valid === true &&
+        vehicleSafetyService.fresh === true &&
+        vehicleSafetyService.parked === true &&
+        vehicleSafetyService.gamePermitted === true
+	property var scores: ({})
     property bool touchConfirmed: false
     onHostForegroundChanged: if (!hostForeground) touchConfirmed = false
     GameView {
