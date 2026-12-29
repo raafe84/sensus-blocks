@@ -1,0 +1,26 @@
+{
+  "file": "SensusBlocksDev.exe",
+  "bytes": 20480,
+  "sha256": "cbc56a664767afb6f7b0d6a7896a63573bade129001a40f383934a75f8f7914d",
+  "format": "PE32",
+  "machine": "0x01c2 (ARM/Thumb)",
+  "os_version": "7.0",
+  "subsystem": "Windows CE GUI (9)",
+  "sections": 4,
+  "arm_entry_rva": "0x1bbc",
+  "sdk_entry_stub": "PASS",
+  "relocation_types": [
+    0,
+    3
+  ],
+  "static_import_counts": {
+    "COREDLL.dll": 16,
+    "Qt5Core.dll": 24,
+    "Qt5Gui.dll": 6,
+    "Qt5Quick.dll": 6
+  },
+  "cpu_scan": "PASS (SDK heuristic)",
+  "static_validation": "PASS",
+  "run_on_vehicle": "NOT TESTED",
+  "vehicle_release_ready": false
+}
