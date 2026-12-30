@@ -3,21 +3,23 @@
 #include "view.h"
 #include "layout_policy.h"
 
-enum { SHELL_NAMES=4, SHELL_SLOTS=2 };
-static const struct { QByteArrayData data[SHELL_NAMES]; char chars[20]; } strings = {
+enum { SHELL_NAMES=5, SHELL_SLOTS=3 };
+static const struct { QByteArrayData data[SHELL_NAMES]; char chars[27]; } strings = {
   {
     {-1,5,0,(SHELL_NAMES-0)*16+0},  /* Shell */
     {-1,6,0,(SHELL_NAMES-1)*16+6},  /* onWill */
     {-1,0,0,(SHELL_NAMES-2)*16+13}, /* empty tag */
-    {-1,5,0,(SHELL_NAMES-3)*16+14}  /* onDid */
+    {-1,5,0,(SHELL_NAMES-3)*16+14}, /* onDid */
+    {-1,6,0,(SHELL_NAMES-4)*16+20}  /* onFull */
   },
-  "Shell\0onWill\0\0onDid"
+  "Shell\0onWill\0\0onDid\0onFull"
 };
 static const unsigned metadata[] = {
   7,0,0,0,SHELL_SLOTS,14,0,0,0,0,0,0,0,0,
-  1,0,24,2,0x0a,
-  3,0,25,2,0x0a,
-  43,43,0
+  1,0,29,2,0x0a,
+  3,0,30,2,0x0a,
+  4,0,31,2,0x0a,
+  43,43,43,0
 };
 static void call_slot(QObject*,QMetaObject::Call,int,void**);
 static QMetaObject meta={{0,&strings,metadata,call_slot,0,0}};
@@ -30,6 +32,9 @@ extern "C" LateImport late_IVIExtension[];
  * callee destroys them, as in the tested SPAppstore implementation. */
 typedef void (*register_fn)(void *,void *,void *,void *,int,unsigned,unsigned,unsigned,int);
 static register_fn register_app;
+// Optional, system-managed full-screen request; no independent window.
+typedef void (*fullscreen_fn)(const QIVIBuiltInSystemUI *);
+static fullscreen_fn request_fullscreen;
 static wchar_t tile_picture[320];
 static void put_text(void *at,const wchar_t *s) {
   new(at) QString(QString::fromWCharArray((const ushort_t *)s,(int)ihu_wcslen(s)));
@@ -52,6 +57,8 @@ static bool load_ivi(){
     if(!*f->slot) return false;
   }
   register_app=(register_fn)GetProcAddressW(m,L"?registerAppDescriptions@QIVIBuiltInSystemUI@@QAAXVQString@@00W4SliderType@1@III_N@Z");
+  request_fullscreen=(fullscreen_fn)GetProcAddressW(m,L"?requestFullScreenView@QIVIBuiltInSystemUI@@QBAXXZ");
+  if(!request_fullscreen)ihu_log(L"[view] Optional fullscreen API not available");
   wsprintfW(tile_picture,L"%sapp\\tile_icon.png",g_base);
   if(!register_app)ihu_log(L"[view] Optional tile description API not available");
   return true;
@@ -61,13 +68,14 @@ class Shell: public QObject {
   QQuickView *view;
   QIVIBuiltInSystemUI *ui;
   int timer,described;
-  bool loaded,changing,shown;
+  bool loaded,changing,shown,fullscreen_connected;
   void publish(const char *n,int v) {
     QObject *root=reinterpret_cast<QObject *>(view->rootObject());
     if(root) root->setProperty(n,QVariant(v));
   }
   void render(bool permitted) {
     publish("hostForeground",permitted ? 1:0);
+    if(!permitted) publish("layoutState",0);
     if(permitted==shown) return;
     shown=permitted;
     if(shown) view->window()->show(); else view->window()->hide();
@@ -81,11 +89,12 @@ class Shell: public QObject {
     if(r.visible){
       publish("safeX",r.x); publish("safeY",r.y);
       publish("safeWidth",r.width); publish("safeHeight",r.height);
+      publish("layoutState",(int)l.layoutState);
     }
     render(r.visible);
   }
 public:
-  Shell(QQuickView *v,QIVIBuiltInSystemUI *u):QObject(0),view(v),ui(u),timer(0),described(0),loaded(false),changing(false),shown(false){}
+  Shell(QQuickView *v,QIVIBuiltInSystemUI *u):QObject(0),view(v),ui(u),timer(0),described(0),loaded(false),changing(false),shown(false),fullscreen_connected(false){}
   const QMetaObject *metaObject() const override{return &meta;}
   void *qt_metacast(const char *s) override {
     if(s && s[0]=='S' && s[1]=='h' && s[2]=='e' && s[3]=='l' && s[4]=='l' && s[5]==0)return this;
@@ -105,13 +114,32 @@ public:
     ui->reportDidSetWidgetStateCompleted(shown ?
       QIVIBuiltInSystemUI::DrawingResultFirstDrawCompleted : QIVIBuiltInSystemUI::DrawingResultNoDraw);
   }
-  bool start(){loaded=true; timer=startTimer(200,Qt::CoarseTimer);if(!timer){loaded=false;return false;}apply();return true;}
+  void onFull() {
+    // Re-check the current HMI allocation at the moment of the user request.
+    if(!fullscreen_connected || !loaded || changing || !shown) return;
+    SystemUI_LayoutInfo l=ui->getWidgetAttribute();
+    if(l.layoutState!=3 || !safe_region(l.x,l.y,l.width,l.height,l.secondaryY,l.layoutState,loaded,changing).visible) return;
+    ihu_log(L"[view] User requested fullscreen");
+    request_fullscreen(ui);
+  }
+  bool start(){
+    QObject *root=reinterpret_cast<QObject *>(view->rootObject());
+    if(!root) return false;
+    if(request_fullscreen){
+      QMetaObject::Connection c=QObject::connect(root,"2fullScreenAsked()",this,"1onFull()",Qt::AutoConnection);
+      fullscreen_connected=c.d_ptr!=0;
+    }
+    publish("fullscreenAvailable",fullscreen_connected ? 1:0);
+    loaded=true; timer=startTimer(200,Qt::CoarseTimer);
+    if(!timer){loaded=false;return false;}
+    apply();return true;
+  }
   void timerEvent(QTimerEvent *e) override{if(e->timerId()==timer)apply();}
 };
 static void call_slot(QObject *o,QMetaObject::Call c,int id,void **){
   if(c!=QMetaObject::InvokeMetaMethod)return;
   Shell *s=static_cast<Shell*>(o);
-  if(id==0)s->onWill();else if(id==1)s->onDid();
+  if(id==0)s->onWill();else if(id==1)s->onDid();else if(id==2)s->onFull();
 }
 Shell *shell_start(QQuickView *view){
   if(!load_ivi() || !qobject_meta_import)return 0;

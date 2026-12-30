@@ -8,6 +8,9 @@ Item {
     property int safeWidth: 0
     property int safeHeight: 0
     property int hostForeground: 0
+    property int layoutState: 0
+    property int fullscreenAvailable: 0
+    signal fullScreenAsked()
 
     SensusPanel {
         x: root.safeX; y: root.safeY
@@ -16,6 +19,8 @@ Item {
         hostForeground: root.hostForeground === 1
         visible: hostForeground && width > 0 && height > 0
         clip: true
+        canRequestFullScreen: root.fullscreenAvailable === 1 && root.layoutState === 3 && root.hostForeground === 1
+        onFullScreenAsked: root.fullScreenAsked()
         // No validated native parking provider is included.
     }
 }
