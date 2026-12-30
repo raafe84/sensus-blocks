@@ -6,16 +6,16 @@
                  {
                      "id":  "0x000000F4",
                      "name":  "Tetris",
-                     "version":  "1.3.7-test",
-                     "versionCode":  137,
+                     "version":  "1.3.8-test",
+                     "versionCode":  138,
                      "summary":  "Experimental game startup check; gameplay remains locked pending verified vehicle state.",
                      "author":  "Sensus Blocks project",
                      "ihu":  [
                                  "3.2"
                              ],
-                     "url":  "packages/0x000000F4-1.3.7-test.zip",
-                     "size":  31927,
-                     "sha256":  "085dc10f61e69c3fc35a0b6cbca2ac5e11fc6d379c7ec4bdde442bbbfa313fa9"
+                     "url":  "packages/0x000000F4-1.3.8-test.zip",
+                     "size":  31864,
+                     "sha256":  "a6383a0614b757a76ab2f4149353c8e98e78d8581b169d8b78ac15c8c1927d0e"
                  }
              ]
 }
