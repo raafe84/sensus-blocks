@@ -1,0 +1,9 @@
+LIBRARY Qt5Quick.dll
+EXPORTS
+  ??0QQuickView@@QAA@PAVQWindow@@@Z DATA
+  ?setSource@QQuickView@@QAAXABVQUrl@@@Z DATA
+  ?setResizeMode@QQuickView@@QAAXW4ResizeMode@1@@Z DATA
+  ?engine@QQuickView@@QBAPAVQQmlEngine@@XZ DATA
+  ?rootObject@QQuickView@@QBAPAVQQuickItem@@XZ DATA
+  ?setColor@QQuickWindow@@QAAXABVQColor@@@Z DATA
+  ?setClearBeforeRendering@QQuickWindow@@QAAX_N@Z DATA

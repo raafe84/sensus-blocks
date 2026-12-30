@@ -1,0 +1,29 @@
+LIBRARY Qt5Core.dll
+EXPORTS
+  ??1QString@@QAA@XZ DATA
+  ?fromWCharArray@QString@@SA?AV1@PBGH@Z DATA
+  ?utf16@QString@@QBAPBGXZ DATA
+  ?qInstallMessageHandler@@YAP6AXW4QtMsgType@@ABVQMessageLogContext@@ABVQString@@@ZP6AX012@Z@Z DATA
+  ??1QUrl@@QAA@XZ DATA
+  ?fromLocalFile@QUrl@@SA?AV1@ABVQString@@@Z DATA
+  ??0QObject@@QAA@PAV0@@Z DATA
+  ??1QObject@@UAA@XZ DATA
+  ?qt_metacall@QObject@@UAAHW4Call@QMetaObject@@HPAPAX@Z DATA
+  ?qt_metacast@QObject@@UAAPAXPBD@Z DATA
+  ?installEventFilter@QObject@@QAAXPAV1@@Z DATA
+  ?childEvent@QObject@@MAAXPAVQChildEvent@@@Z DATA
+  ?connectNotify@QObject@@MAAXABVQMetaMethod@@@Z DATA
+  ?disconnectNotify@QObject@@MAAXABVQMetaMethod@@@Z DATA
+  ?connect@QObject@@SA?AVConnection@QMetaObject@@PBV1@PBD01W4ConnectionType@Qt@@@Z DATA
+  ??1Connection@QMetaObject@@QAA@XZ DATA
+  ?startTimer@QObject@@QAAHHW4TimerType@Qt@@@Z DATA
+  ?killTimer@QObject@@QAAXH@Z DATA
+  ?setProperty@QObject@@QAA_NPBDABVQVariant@@@Z DATA
+  ??0QVariant@@QAA@H@Z DATA
+  ??0QVariant@@QAA@ABVQString@@@Z DATA
+  ?timerId@QTimerEvent@@QBAHXZ DATA
+  ??1QVariant@@QAA@XZ DATA
+  ?staticMetaObject@QObject@@2UQMetaObject@@B DATA
+  ?event@QObject@@UAA_NPAVQEvent@@@Z DATA
+  ?eventFilter@QObject@@UAA_NPAV1@PAVQEvent@@@Z DATA
+  ?customEvent@QObject@@MAAXPAVQEvent@@@Z DATA

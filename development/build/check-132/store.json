@@ -1,0 +1,9 @@
+{
+  "name": "Klocki+",
+  "version": "1.3.2-test",
+  "summary": "Experimental game startup check; gameplay remains locked pending verified vehicle state.",
+  "author": "Sensus Blocks project",
+  "ihu": [
+    "3.2"
+  ]
+}

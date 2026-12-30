@@ -1,0 +1,8 @@
+LIBRARY Qt5Gui.dll
+EXPORTS
+  ??0QGuiApplication@@QAA@AAHPAPADH@Z DATA
+  ?exec@QGuiApplication@@SAHXZ DATA
+  ?show@QWindow@@QAAXXZ DATA
+  ?hide@QWindow@@QAAXXZ DATA
+  ?resize@QWindow@@QAAXHH@Z DATA
+  ??0QColor@@QAA@W4GlobalColor@Qt@@@Z DATA
