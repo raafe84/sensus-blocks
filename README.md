@@ -1,6 +1,6 @@
-# Klocki — 1.3.1-test (previously Sensus Blocks)
+# Klocki
 
-Experimental original falling-block puzzle application targeting Sensus IHU 3.2. The vehicle view reports the startup status and permits a diagnostic touch confirmation; gameplay remains locked pending verified vehicle state. No service, autostart, VBF, firmware modification or vehicle-control functionality.
+Experimental original falling-block puzzle application targeting Sensus IHU 3.2. The source layout update is tested on desktop only. The 1.3.8 vehicle source has an unconditional game permission and no verified parking-state provider; a verified fail-closed restriction is required before vehicle deployment. No service, autostart, VBF, firmware modification or vehicle-control functionality.
 
 
 

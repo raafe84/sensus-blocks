@@ -15,7 +15,7 @@ TEMPLATE = ROOT.parent / "packages" / "0x000000F4-1.3.2-test.zip"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--version", required=True)
-parser.add_argument("--name", default="Klocki+")
+parser.add_argument("--name", default="Klocki")
 args = parser.parse_args()
 
 version = args.version
@@ -88,6 +88,7 @@ if count != 1:
 )
 
 store["name"] = name
+store["author"] = "Klocki project"
 store["version"] = version
 store["summary"] = (
     "Experimental game startup check; "

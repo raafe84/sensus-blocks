@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101b28">
-<title>Sensus Blocks</title>
+<title>Klocki</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#101b28;--panel:#1a2a3a;--fg:#edf3f7;--muted:#a9bfce;--accent:#75ddcb}
 html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);overscroll-behavior:none}
@@ -25,7 +25,7 @@ footer{display:flex;align-items:center;justify-content:space-between;color:var(-
 </style>
 </head>
 <body><main>
-<header><div><div class="eyebrow">Gra logiczna</div><h1>Sensus Blocks</h1></div><button id="pause" class="small" disabled aria-label="Pauza">Ⅱ Pauza</button></header>
+<header><div><div class="eyebrow">Gra logiczna</div><h1>Klocki</h1></div><button id="pause" class="small" disabled aria-label="Pauza">Ⅱ Pauza</button></header>
 <section class="stats" aria-label="Statystyki"><div class="stat"><span>Wynik</span><strong id="score">0</strong></div><div class="stat"><span>Rekord</span><strong id="best">0</strong></div><div class="stat"><span>Poziom</span><strong id="level">1</strong></div><div class="stat"><span>Rzędy</span><strong id="lines">0</strong></div></section>
 <section class="play">
 <div class="board-wrap"><canvas id="board" width="320" height="600" aria-label="Plansza gry"></canvas><div class="overlay" id="overlay"><div class="dialog"><h2 id="heading">Ułóż pełny rząd</h2><p id="description">Łącz spadające kształty. Pełne rzędy znikają, a kolejne poziomy przyspieszają grę.</p><select id="difficulty" aria-label="Tempo gry"><option value="easy">Spokojny</option><option value="normal" selected>Klasyczny</option><option value="hard">Szybki</option></select><button class="primary" id="action">Graj</button></div></div></div>

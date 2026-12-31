@@ -1,5 +1,5 @@
 .pragma library
-/* Sensus Blocks — original falling-piece puzzle. ES5, usable from Qt Quick JS. */
+/* Klocki — original falling-piece puzzle. ES5, usable from Qt Quick JS. */
 var COLS = 8, ROWS = 15;
 var PALETTE = ["#162331","#75ddcb","#f9bf69","#9fa6ff","#ef8c94","#76aef8","#b8df79","#db9cdd","#ebd58a"];
 var SHAPES = [
